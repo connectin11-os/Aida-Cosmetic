@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aida Cosmetic</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Polices modernes -->
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="fond-cosmetique"></div>
+  <header>
+     <div class="logo-container">
+      <img src="images/logo2.png" alt="Logo Aida Cosmetic" class="logo-header">
+      <h1 class="brand">Aida Cosmetic</h1>
+    </div>
+    <nav>
+      <a href="#hero">Accueil</a>
+      <a href="produit.html">Produits</a>
+      <a href="https://www.tiktok.com/@aidacosmeticglow" target="_blank" class="btn-tiktok">
+        <img src="images/tiktok.jfif" alt="TikTok" class="logo-tiktok">
+        TikTok
+      </a>
+    </nav>
+    <button id="contactBtn">Contactez-nous</button>
+  </header>
+
+  <!-- Logo centré -->
+  <section class="logo">
+    <img src="images/logo3.png" alt="Logo Aida Cosmetic">
+  </section>
+
+    <div class="img">
+        <img src="images/img1.png" alt="Image 1" class="active">
+    </div>
+
+  <div class="content">
+		<p>🌼 Révélez l’éclat naturel de votre peau avec Aida Cosmetic.<br>
+Grâce à nos formules à base d’ingrédients naturels, retrouvez une peau lumineuse, uniforme et rayonnante de santé.<br>
+Offrez-vous la confiance d’un teint éclatant, jour après jour.🌼</p>
+	</div>
+
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h2>Révélez votre éclat naturel</h2>
+      <p>Soins naturels, textures délicates, résultats visibles.</p>
+      <a href="#produits" class="btn">Découvrir nos produits</a>
+    </div>
+  </section>
+
+  <section id="produits" class="produits">
+    <h2>Nos Produits</h2>
+    <div class="grid">
+      <div class="carte">
+        <img src="images/2.jpg" alt="Crème hydratante">
+          <h3>Gamme Reparateur</h3>
+        <p class="prix">25.000 FCFA</p>
+      </div>
+      <div class="carte">
+        <img src="images/3.jpg" alt="Sérum éclat">
+          <h3>Gamme Collagène</h3>
+        <p class="prix">100.000 FCFA</p>
+      </div>
+      <div class="carte">
+        <img src="images/4.jpg" alt="Rouge à lèvres">
+          <h3>Gamme Clean</h3>
+        <p class="prix">25.000FCFA</p>
+      </div>
+      <div class="carte">
+        <img src="images/5.jpg" alt="Masque visage">
+        <p class="prix">30.000 FCFA</p>
+      </div>
+      <div class="carte">
+        <img src="images/7.jpg" alt="Masque visage">
+        <p class="prix">25.000 FCFA</p>
+      </div>
+    </div>
+     </section>
+  <section  class="btnpr">
+    <div class="btn-container">
+      <a href="produit.html" class="btnpr">Découvrez tous nos produits</a>
+    </div>
+  </section>
+
+  <footer>
+    <footer class="footer-tiktok">
+  <a href="https://www.tiktok.com/@aidacosmeticglow" target="_blank" class="btn-tiktok-large">
+    <img src="images/tiktok.jfif" alt="TikTok" class="logo-tiktok-large">
+    Retrouvez-nous sur TikTok
+  </a>
+    <p>© 2025 Aida Cosmetic — Tous droits réservés.</p>
+  </footer>
+  <script>
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      window.open("https://wa.me/221772188779", "_blank"); 
+    });
+    const cartes = document.querySelectorAll('.carte');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cartes.forEach(carte => {
+    observer.observe(carte);
+  });
+  </script>
+</body>
+</html>
