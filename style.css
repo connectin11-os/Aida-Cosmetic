@@ -310,33 +310,35 @@ footer {
     font-weight: 700;
 }
 
+/* --- Section Produits --- */
+.produits {
+    padding: 80px 20px;
+    background-color: #fdfdfd;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.produits h2 {
+    font-size: 3rem;
+    margin-bottom: 60px;
+    color: #333;
+    font-weight: 700;
+}
+
 /* --- Grille produits --- */
 .grid {
     display: grid;
     gap: 45px;
     justify-items: center;
     align-items: stretch;
-
-    /* Fixe le nombre de colonnes selon la largeur de l'écran */
-    grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur PC */
+    grid-template-columns: repeat(3, 1fr);
 }
 
-@media (max-width: 900px) {
-    .grid {
-        grid-template-columns: repeat(3, 1fr); /* 3 colonnes tablette */
-    }
-}
-
-@media (max-width: 600px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile */
-    }
-}
-/* --- Carte produit adaptée pour homogénéité --- */
+/* --- Carte produit --- */
 .carte {
-    display: flex;               /* organisation verticale */
-    flex-direction: column;      /* image + texte + prix */
-    justify-content: space-between; /* espace entre image et texte */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background-color: #fff;
     border-radius: 22px;
     overflow: hidden;
@@ -344,12 +346,11 @@ footer {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     width: 100%;
     max-width: 350px;
-    min-height: 500px;           /* même hauteur pour toutes les cartes */
+    min-height: 500px;
     text-align: center;
     padding-bottom: 30px;
 }
 
-/* --- Image 9:16 garde son ratio et remplit la carte --- */
 .carte img {
     width: 100%;
     aspect-ratio: 9 / 16;
@@ -357,16 +358,9 @@ footer {
     display: block;
     border-bottom: 1px solid #eee;
     transition: transform 0.4s ease;
-    flex-shrink: 0; /* empêche l'image de rétrécir */
+    flex-shrink: 0;
 }
 
-.carte {
-    max-width: 320px;  /* légèrement plus petite que 350px */
-    min-height: 500px; /* hauteur homogène */
-}
-
-
-/* --- Effet au survol --- */
 .carte:hover img {
     transform: scale(1.05);
 }
@@ -385,7 +379,6 @@ footer {
     font-family: 'Bitter', serif;
 }
 
-/* --- Effet global sur la carte --- */
 .carte:hover {
     transform: translateY(-12px);
     box-shadow: 0 15px 30px rgba(0,0,0,0.15);
@@ -398,19 +391,35 @@ footer {
     }
 }
 
+/* --- Version mobile : une seule carte plein écran --- */
 @media (max-width: 600px) {
     .grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr; /* une seule carte */
     }
 
     .carte {
-        max-width: 280px; /* toujours grande mais adaptée mobile */
+        max-width: 100vw; /* pleine largeur */
+        min-height: 100vh; /* pleine hauteur */
+        border-radius: 0; /* pas d’arrondi pour coller aux bords */
+        box-shadow: none; /* optionnel : effet plat */
+        margin: 0;
+    }
+
+    .carte img {
+        height: 70vh; /* image prend la majorité de l'écran */
+        aspect-ratio: auto; /* laisse le navigateur ajuster */
+    }
+
+    .produits {
+        padding: 0; /* supprime les marges autour */
     }
 
     .produits h2 {
-        font-size: 2.4rem;
+        font-size: 2rem;
+        margin: 20px 0;
     }
 }
+
 
 /* Réduire l’espace au-dessus et en-dessous du logo (section logo) */
 .logo {
